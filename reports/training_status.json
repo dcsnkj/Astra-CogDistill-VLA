@@ -1,0 +1,102 @@
+{
+  "generated_at": "2026-11-14T04:48:25",
+  "action": {
+    "mode": "action",
+    "shards": [
+      {
+        "device": 0,
+        "log": "logs/action_d0.log",
+        "n_train": 32733,
+        "total_steps": 900,
+        "step": 140,
+        "loss": 0.32841,
+        "elapsed_s": 1768.3,
+        "done": false
+      },
+      {
+        "device": 1,
+        "log": "logs/action_d1.log",
+        "n_train": 32733,
+        "total_steps": 900,
+        "step": 120,
+        "loss": 0.33274,
+        "elapsed_s": 1604.9,
+        "done": false
+      },
+      {
+        "device": 2,
+        "log": "logs/action_d2.log",
+        "n_train": 32733,
+        "total_steps": 900,
+        "step": 120,
+        "loss": 0.34148,
+        "elapsed_s": 1570.2,
+        "done": false
+      },
+      {
+        "device": 3,
+        "log": "logs/action_d3.log",
+        "n_train": 32733,
+        "total_steps": 900,
+        "step": 140,
+        "loss": 0.31397,
+        "elapsed_s": 1691.0,
+        "done": false
+      }
+    ]
+  },
+  "cognitive": {
+    "mode": "cognitive",
+    "shards": [
+      {
+        "device": 4,
+        "log": "logs/cognitive_d4.log",
+        "n_train": 32733,
+        "total_steps": 900,
+        "step": 120,
+        "loss": 0.21614,
+        "elapsed_s": 1548.3,
+        "done": false
+      },
+      {
+        "device": 5,
+        "log": "logs/cognitive_d5.log",
+        "n_train": 32764,
+        "total_steps": 900,
+        "step": 120,
+        "loss": 0.2333,
+        "elapsed_s": 1676.6,
+        "done": false
+      },
+      {
+        "device": 6,
+        "log": "logs/cognitive_d6.log",
+        "n_train": 32733,
+        "total_steps": 900,
+        "step": 120,
+        "loss": 0.21701,
+        "elapsed_s": 1550.5,
+        "done": false
+      },
+      {
+        "device": 7,
+        "log": "logs/cognitive_d7.log",
+        "n_train": 38440,
+        "total_steps": 900,
+        "step": 0,
+        "loss": null,
+        "elapsed_s": null,
+        "done": false
+      }
+    ]
+  },
+  "checkpoints": [
+    "checkpoints/qwen35_action_sft/shard_0/ckpt-100/adapter_model.safetensors",
+    "checkpoints/qwen35_action_sft/shard_1/ckpt-100/adapter_model.safetensors",
+    "checkpoints/qwen35_action_sft/shard_2/ckpt-100/adapter_model.safetensors",
+    "checkpoints/qwen35_action_sft/shard_3/ckpt-100/adapter_model.safetensors",
+    "checkpoints/qwen35_astra_cogdistill/shard_4/ckpt-100/adapter_model.safetensors",
+    "checkpoints/qwen35_astra_cogdistill/shard_5/ckpt-100/adapter_model.safetensors",
+    "checkpoints/qwen35_astra_cogdistill/shard_6/ckpt-100/adapter_model.safetensors"
+  ]
+}

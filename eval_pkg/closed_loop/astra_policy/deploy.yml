@@ -1,0 +1,23 @@
+policy_name: AstraReasoning
+protocol: ws
+eval_batch: false
+
+# Server transport. eval.sh fills these per launch from a free port.
+port: null
+host: 0.0.0.0
+
+# --- what this policy is ---------------------------------------------------
+# mode: reasoning | cognitive | action   (must match the adapter's training mode)
+mode: reasoning
+# adapter_path: directory containing adapter_model.safetensors + adapter_config.json
+adapter_path: null
+base_model: Qwen/Qwen3-VL-4B-Instruct
+device: cuda:0
+
+# generation
+max_new_tokens: 192
+img_size: 336
+
+# keepalive (both sides read these)
+ws_ping_interval_s: 20.0
+ws_ping_timeout_s: 20.0

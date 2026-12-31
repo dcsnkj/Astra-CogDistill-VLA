@@ -1,0 +1,247 @@
+{
+  "adapter": "checkpoints/qwen35_action_sft/shard_1/ckpt-500",
+  "mode": "action",
+  "n_episodes": 3,
+  "n_predictions": 12,
+  "n_executed": 12,
+  "n_exec_ok": 12,
+  "invalid_action_rate": 0.0,
+  "action_execution_success_rate": 1.0,
+  "mean_steps": 4.0,
+  "harness": "MockHarness (offline; real simulator not attached)",
+  "per_episode": [
+    {
+      "episode_id": "s0_l000_store_laptop_and_headphones",
+      "instruction": "Hang the headphones on the headphone stand, close the laptop, then place it into the vertical laptop stand.",
+      "truth_command": "move_delta",
+      "steps": [
+        {
+          "t": 0,
+          "pred": {
+            "arm": "L",
+            "command": "move_delta",
+            "args": {
+              "dpos": [
+                0.0,
+                0.0,
+                0.1
+              ]
+            },
+            "intent": "retreat"
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o2"
+        },
+        {
+          "t": 1,
+          "pred": {
+            "arm": "L",
+            "command": "move_ee",
+            "args": {
+              "position": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "at": "hg"
+            },
+            "intent": "contact"
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o3"
+        },
+        {
+          "t": 2,
+          "pred": {
+            "arm": "L",
+            "command": "gripper",
+            "args": {
+              "action": "close",
+              "gap_mm": 2.0
+            },
+            "intent": null
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o4"
+        },
+        {
+          "t": 3,
+          "pred": {
+            "arm": "L",
+            "command": "move_delta",
+            "args": {
+              "dpos": [
+                0.0,
+                0.0,
+                0.08
+              ]
+            },
+            "intent": "retreat"
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o5"
+        }
+      ]
+    },
+    {
+      "episode_id": "s0_l000_swap_blocks",
+      "instruction": "Swap the two blocks using the empty mat, pressing the button after each move.",
+      "truth_command": "move_delta",
+      "steps": [
+        {
+          "t": 0,
+          "pred": {
+            "arm": "L",
+            "command": "move_delta",
+            "args": {
+              "dpos": [
+                0.0,
+                0.0,
+                0.08
+              ]
+            },
+            "intent": "retreat"
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o6"
+        },
+        {
+          "t": 1,
+          "pred": {
+            "arm": "L",
+            "command": "move_ee",
+            "args": {
+              "position": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "at": "red"
+            },
+            "intent": "contact"
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o7"
+        },
+        {
+          "t": 2,
+          "pred": {
+            "arm": "L",
+            "command": "gripper",
+            "args": {
+              "action": "close",
+              "gap_mm": 2.0
+            },
+            "intent": null
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o8"
+        },
+        {
+          "t": 3,
+          "pred": {
+            "arm": "L",
+            "command": "move_ee",
+            "args": {
+              "position": [
+                0.0,
+                0.0,
+                0.06
+              ],
+              "at": "dest"
+            },
+            "intent": "transfer"
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o9"
+        }
+      ]
+    },
+    {
+      "episode_id": "s0_l001_arrange_largest_number",
+      "instruction": "Arrange the numbers from left to right to form the largest possible number, and place them on the pad.",
+      "truth_command": "move_delta",
+      "steps": [
+        {
+          "t": 0,
+          "pred": {
+            "arm": "B",
+            "command": "move_delta",
+            "args": {
+              "dpos": [
+                0.0,
+                0.0,
+                0.08
+              ]
+            },
+            "intent": "retreat"
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o10"
+        },
+        {
+          "t": 1,
+          "pred": {
+            "arm": "L",
+            "command": "move_ee",
+            "args": {
+              "position": [
+                0.0,
+                0.0,
+                0.006
+              ],
+              "at": "g1"
+            },
+            "intent": "contact"
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o11"
+        },
+        {
+          "t": 2,
+          "pred": {
+            "arm": "L",
+            "command": "gripper",
+            "args": {
+              "action": "close",
+              "gap_mm": 2.0
+            },
+            "intent": null
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o12"
+        },
+        {
+          "t": 3,
+          "pred": {
+            "arm": "L",
+            "command": "move_ee",
+            "args": {
+              "position": [
+                0.0,
+                0.0,
+                0.045
+              ],
+              "at": "p1"
+            },
+            "intent": "transfer"
+          },
+          "ok": true,
+          "stage": "executed",
+          "obs": "o13"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "adapter": "checkpoints/qwen35_astra_cogdistill/shard_4/final",
+  "mode": "cognitive",
+  "n": 50,
+  "json_valid_rate": 1.0,
+  "action_command_acc": 0.44,
+  "phase_acc": 0.48,
+  "failure_detection": {
+    "precision": 0.7143,
+    "recall": 0.5882,
+    "f1": 0.6452,
+    "tp": 10,
+    "fp": 4,
+    "fn": 7,
+    "tn": 29
+  },
+  "reasoning_fields": {},
+  "eval_coverage": {
+    "n_unique_episodes": 50,
+    "n_unique_tasks": 26,
+    "n_unique_layouts": 34,
+    "reasoning_only": true,
+    "seed": 42
+  },
+  "per_category": {
+    "Generalization": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.6
+    },
+    "Long-Horizon": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.4
+    },
+    "Memory": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.4
+    },
+    "Open": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.6
+    },
+    "Precision": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.2
+    }
+  }
+}

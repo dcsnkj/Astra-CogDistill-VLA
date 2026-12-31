@@ -1,0 +1,20 @@
+# Astra-CogDistill-VLA / RoboDojo evaluation bundle
+#
+# Offline evaluation (needed on a 4090):
+#   torch -- CUDA build, tested against 2.x
+#   transformers >= 4.57   (qwen3_vl support is required)
+#   peft, accelerate, safetensors, pillow, numpy
+#
+# Closed-loop evaluation additionally needs Isaac Sim 5.1 + Isaac Lab 2.3 and
+# XPolicyLab; those are NOT installable from this file. See CLOSED_LOOP.md.
+
+torch>=2.4
+transformers>=4.57
+peft>=0.13
+accelerate>=0.34
+safetensors>=0.4
+pillow>=10.0
+numpy>=1.26,<2.0
+
+# closed-loop only (RoboDojo side)
+# msgpack, msgpack-numpy, websockets>=12, transforms3d, open3d

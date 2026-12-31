@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv*/
+venv/
+
+# Weights, datasets, and large artifacts
+checkpoints/
+adapters/
+models/
+data/
+logs/
+outputs/
+kernel_meta/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.tar
+*.tar.gz
+*.zip
+*.mp4
+*.avi
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.parquet
+*_preds.json
+
+# OS / IDE / Secrets
+.DS_Store
+Thumbs.db
+.vscode/
+.env
+*.pem
+*.key

@@ -1,0 +1,44 @@
+{
+  "adapter": "checkpoints/qwen35_astra_reasoning/shard_0/final",
+  "mode": "reasoning",
+  "n": 50,
+  "json_valid_rate": 1.0,
+  "action_command_acc": 0.66,
+  "phase_acc": 0.56,
+  "failure_detection": {
+    "precision": 0.8125,
+    "recall": 0.7647,
+    "f1": 0.7879,
+    "tp": 13,
+    "fp": 3,
+    "fn": 4,
+    "tn": 30
+  },
+  "per_category": {
+    "Generalization": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.6
+    },
+    "Long-Horizon": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.6
+    },
+    "Memory": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.6
+    },
+    "Open": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.9
+    },
+    "Precision": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.6
+    }
+  }
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "episode_id": "s0_l000_arrange_largest_number_random",
+    "step": 1,
+    "split": "B",
+    "raw": "{\"phase\":\"recovery\",\"failure_detected\":false,\"failure_type\":\"none\",\"correction\":null}\n{\"command\":\"move_delta\",\"arm\":\"B\",\"args\":{\"dpos\":[0.0,0.0,0.08]},\"intent\":\"retreat\"}",
+    "parsed": {
+      "command": "move_delta",
+      "arm": "B",
+      "args": {
+        "dpos": [
+          0.0,
+          0.0,
+          0.08
+        ]
+      },
+      "intent": "retreat"
+    },
+    "valid": true,
+    "logit_maxdiff": 13.21875
+  },
+  {
+    "episode_id": "s0_l000_arrange_largest_number_random",
+    "step": 2,
+    "split": "B",
+    "raw": "{\"phase\":\"contact\",\"failure_detected\":false,\"failure_type\":\"none\",\"correction\":null}\n{\"command\":\"move_ee\",\"arm\":\"L\",\"args\":{\"position\":[0.0,0.0,0.005],\"at\":\"g\"},\"intent\":\"contact\"}",
+    "parsed": {
+      "command": "move_ee",
+      "arm": "L",
+      "args": {
+        "position": [
+          0.0,
+          0.0,
+          0.005
+        ],
+        "at": "g"
+      },
+      "intent": "contact"
+    },
+    "valid": true,
+    "logit_maxdiff": 13.96875
+  },
+  {
+    "episode_id": "s0_l000_arrange_largest_number_random",
+    "step": 3,
+    "split": "B",
+    "raw": "{\"phase\":\"planning\",\"failure_detected\":false,\"failure_type\":\"none\",\"correction\":null}\n{\"command\":\"gripper\",\"arm\":\"B\",\"args\":{\"action\":\"close\",\"gap_mm\":2.0},\"intent\":null}",
+    "parsed": {
+      "command": "gripper",
+      "arm": "B",
+      "args": {
+        "action": "close",
+        "gap_mm": 2.0
+      },
+      "intent": null
+    },
+    "valid": true,
+    "logit_maxdiff": 13.9375
+  },
+  {
+    "episode_id": "s0_l000_arrange_largest_number_random",
+    "step": 6,
+    "split": "B",
+    "raw": "{\"phase\":\"release\",\"failure_detected\":false,\"failure_type\":\"none\",\"correction\":\"move_delta\"}\n{\"command\":\"move_delta\",\"arm\":\"L\",\"args\":{\"dpos\":[0.0,0.0,-0.025]},\"intent\":\"place\"}",
+    "parsed": {
+      "command": "move_delta",
+      "arm": "L",
+      "args": {
+        "dpos": [
+          0.0,
+          0.0,
+          -0.025
+        ]
+      },
+      "intent": "place"
+    },
+    "valid": true,
+    "logit_maxdiff": 14.71875
+  },
+  {
+    "episode_id": "s0_l000_arrange_largest_number_random",
+    "step": 9,
+    "split": "B",
+    "raw": "{\"phase\":\"release\",\"failure_detected\":false,\"failure_type\":\"none\",\"correction\":\"move_ee\"}\n{\"command\":\"move_ee\",\"arm\":\"R\",\"args\":{\"position\":[0.0,0.0,0.033],\"at\":\"dest6\"},\"intent\":\"place\"}",
+    "parsed": {
+      "command": "move_ee",
+      "arm": "R",
+      "args": {
+        "position": [
+          0.0,
+          0.0,
+          0.033
+        ],
+        "at": "dest6"
+      },
+      "intent": "place"
+    },
+    "valid": true,
+    "logit_maxdiff": 14.578125
+  }
+]

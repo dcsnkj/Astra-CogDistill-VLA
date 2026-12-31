@@ -1,0 +1,93 @@
+# Model B — Astra Cognitive + Action Distillation
+#
+# Identical to action_sft.yaml except the target text gains a cognitive JSON
+# block in front of the action JSON, and that block carries extra loss weight.
+# Nothing else changes, so any difference in the evaluation is attributable to
+# the cognitive supervision alone.
+
+run:
+  name: qwen35_astra_cogdistill
+  mode: cognitive              # target = cognitive JSON + "\n" + action JSON
+  out_dir: checkpoints/qwen35_astra_cogdistill
+
+model:
+  backbone: models/Qwen3-VL-4B-Instruct
+  dtype: bfloat16
+  gradient_checkpointing: true
+  use_cache: false
+
+lora:                          # MUST stay identical to Model A
+  rank: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules_regex: '\\.language_model\\..*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$'
+
+data:                          # MUST stay identical to Model A
+  manifest: data/manifests/steps_enriched.jsonl
+  video_root: data/raw/videos
+  frame_cache: data/frame_cache
+  val_ratio: 0.05
+  split_partition: A
+  n_history: 3
+  img_size: 336
+  max_len: 1024
+  require_parsed_action: true
+
+cognitive_schema:
+  # Only fields that exist in the real Astra traces are supervised.
+  # No field is invented: everything below is derived from tool results, not
+  # from the episode's final outcome.
+  emitted_order: [phase, failure_detected, failure_type, correction]
+  phase:
+    type: enum
+    values: [perception, planning, approach, contact, manipulation,
+             transport, release, verification, recovery, complete]
+    source: intent of the action Astra actually issued next
+  failure_detected:
+    type: bool
+    source: >-
+      true only when the tool result reported ok=false, or a run substep
+      returned ok=false, or the result carried a non-null `stopped` field.
+      Never inferred from the episode outcome.
+  failure_type:
+    type: enum
+    values: [none, object_misidentification, spatial_geometric_error,
+             reachability_collision, grasp_contact_failure,
+             trajectory_execution_failure, task_sequencing_error,
+             tool_interface_error, visual_occlusion, other_unknown]
+    source: pattern match on the failure evidence text
+  correction:
+    type: str
+    source: command of the first non-failing action AFTER a detected failure
+
+loss:
+  action_weight: 1.0
+  # cognitive tokens are weighted, not the whole sample: the action field keeps
+  # weight 1.0 so cognitive supervision cannot dominate action learning.
+  cognitive_weight: 1.7
+
+optim:                         # MUST stay identical to Model A
+  optimizer: adamw
+  lr_lora: 1.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  scheduler: cosine
+  grad_clip: 1.0
+  micro_batch: 4
+  grad_accum: 4
+  effective_batch: 16
+  max_steps: 900
+  save_steps: 100
+  log_steps: 20
+
+inference:
+  # generation budget: the cognitive block must not be truncated, otherwise the
+  # action JSON that follows it is cut off (this was measured: 0.82 vs 1.00).
+  max_new_tokens: 160
+
+hardware:
+  accelerator: npu
+  devices: [4, 5, 6, 7]
+  dataloader_workers: 0

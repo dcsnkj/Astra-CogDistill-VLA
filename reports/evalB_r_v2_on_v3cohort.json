@@ -1,0 +1,77 @@
+{
+  "adapter": "checkpoints/qwen35_astra_reasoning_v2/shard_1/final",
+  "mode": "reasoning",
+  "n": 50,
+  "json_valid_rate": 1.0,
+  "action_command_acc": 0.54,
+  "phase_acc": 0.58,
+  "failure_detection": {
+    "precision": 0.7368,
+    "recall": 0.7,
+    "f1": 0.7179,
+    "tp": 14,
+    "fp": 5,
+    "fn": 6,
+    "tn": 25
+  },
+  "reasoning_fields": {
+    "observed": {
+      "n_labeled": 50,
+      "n_nonempty_pred": 50,
+      "prediction_rate_on_labeled": 1.0,
+      "exact_match": 0.0
+    },
+    "why": {
+      "n_labeled": 50,
+      "n_nonempty_pred": 50,
+      "prediction_rate_on_labeled": 1.0,
+      "exact_match": 0.0
+    },
+    "plan": {
+      "n_labeled": 50,
+      "n_nonempty_pred": 50,
+      "prediction_rate_on_labeled": 1.0,
+      "exact_match": 0.0
+    }
+  },
+  "reasoning_triplet": {
+    "n_all_three_nonempty": 50,
+    "rate_all_three_nonempty": 1.0,
+    "n_all_three_distinct": 0,
+    "rate_all_three_distinct": 0.0
+  },
+  "eval_coverage": {
+    "n_unique_episodes": 50,
+    "n_unique_tasks": 29,
+    "n_unique_layouts": 30,
+    "reasoning_only": true,
+    "seed": 42
+  },
+  "per_category": {
+    "Generalization": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.7
+    },
+    "Long-Horizon": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.6
+    },
+    "Memory": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.3
+    },
+    "Open": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.6
+    },
+    "Precision": {
+      "n": 10,
+      "json_rate": 1.0,
+      "cmd_acc": 0.5
+    }
+  }
+}

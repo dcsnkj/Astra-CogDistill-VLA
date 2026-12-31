@@ -1,0 +1,24 @@
+{
+  "run_calls": 46610,
+  "step_calls": 155,
+  "parsed": 113664,
+  "total": 123370,
+  "commands": {
+    "move_delta": 35902,
+    "gripper": 20458,
+    "move_ee": 49373,
+    "measure": 9285,
+    "home": 3789,
+    "hold": 3235,
+    "null": 907
+  },
+  "intents": {
+    "retreat": 22118,
+    "observe": 18676,
+    "manipulate": 4945,
+    "contact": 10771,
+    "grasp": 8809,
+    "transfer": 14270,
+    "place": 5731
+  }
+}
